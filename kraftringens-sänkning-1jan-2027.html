@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<h1>Kraftringen sänker elnätsavgiften 1 januari 2027 &mdash; eller?</h1>
+<p>I ett mailet <i>Vi sänker elnätsavgiften igen</i> den 14 december 2026 skriver Kraftringen:</p>
+<blockquote>
+	<h3>Nu sänker vi din elnätsavgift igen</h3>
+	<p>Den 1 januari 2027 sänker vi elnätsavgiften med cirka 4 procent. De senaste åren har Kraftringen Nät genomgått en omfattande investeringsperiod för att rusta elnätet för framtiden. Nu har vi passerat toppen och kan framöver investera i en mer jämn takt. Det gör att vi kan sänka elnätsavgiften för andra gången på ett halvår.</p>
+	<p>Sänkningen görs genom att de fasta avgifterna sänks och elöverföringsavgiften förändras, vilket totalt blir en sänkning på ungefär 4 procent.</p>
+</blockquote>
+
+<h2>Vad är den exakta förändringen?</h2>
+På <a href="https://www.kraftringen.se/privat/elnat/elnatsavgifter/komplett-elnatsprislista/">Kraftringens hemsida</a> (<a href="https://web.archive.org/web/20261214161727/https://www.kraftringen.se/privat/elnat/elnatsavgifter/komplett-elnatsprislista/">arkivlänk</a>) listas priserna före och efter den 1 januari 2027. Sammanfattningsvis är det:
+<ul>
+	<li>Lägre fast månadsavgift</li>
+	<li>Lägre fast överföringsavgift: från 20 öre/kWh till 13,5 öre/kWh</li>
+	<li>Högre rörlig överföringsavgift: från 5% av spotpriset till 11,8%</li>
+</ul>
+
+<p>Detta innebär att spotpriset (priset på elbörsen) spelar större roll framöver.
+Det kommer att löna sig mer att styra sin förbrukning till tider då elen är billigare.</p>
+
+<p><small>Den fasta månadsavgiften <a href="https://web.archive.org/web/20260814213944/https://www.kraftringen.se/privat/elnat/elnatsavgifter/komplett-elnatsprislista/">sänktes även i juli 2026</a>, efter att ha <a href="https://web.archive.org/web/20250517183343/https://www.kraftringen.se/privat/elnat/elnatsavgifter/komplett-elnatsprislista/">höjts kraftigt i juni 2025</a>.
+Eftersom de var "platta" förändringar av månadsavgiften (som nästan men inte riktigt tog ut varandra) är de inte intressanta att räkna på; vi bryr oss inte om dem på den här sidan.</small></p>
+
+<h2>Räkna själv</h2>
+
+<p>
+<label for="huvudsäkring">Vilket abonnemang eller huvudsäkring har du? </label>
+<select name="huvudsäkring">
+	<option>Lägenhet</option>
+	<option>16A</option>
+	<option selected>20A</option>
+	<option>25A</option>
+	<option>Räkna utan månadsavgift</option>
+</select>
+Detta används för beräkningarna nedan.
+</p>
+
+<h3>Vem vinner och förlorar?</h3>
+<p>Eftersom förändringen har en fast del och en rörlig del så beror den faktiska förändringen på din förbrukning, och vad spotpriset var när du använde elen.
+Om elpriset är högt kan den rörliga överföringsavgiften äta upp sänkningarna, och göra "sänkningen" till en höjning. </p>
+
+<table id="förändring">
+</table>
+
+<h3>Räkna baserat på historiska fakturor</h3>
+<p>Det är inte helt lätt att räkna ut sitt viktade medelspotpris själv, men vi kan göra det baserat på historiska fakturor. De förifyllda värdena är från mitt eget hus.</p>
+
+<table id="historik">
+	<colgroup>
+		<col span="4" class="inputs" />
+		<col span="1" class="original" />
+		<col span="1" class="gammal" />
+		<col span="1" class="ny" />
+	</colgroup>
+	<thead>
+		<tr>
+			<th>Månad</th>
+			<th>Förbrukning kWh</th>
+			<th>Elöverföring kr<br>exkl moms</th>
+			<th>Månadens<br>medelspotpris</th>
+			<th>Viktat<br>medelspotpris</th>
+			<th>På elnätsfakturan<br>med dåvarande pris</th>
+			<th>På elnätsfakturan<br>med gamla priset</th>
+			<th>På elnätsfakturan<br>med nya priset</th>
+			<th>Den här<br>förändringen</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr id="2025_12">
+			<td>December 2025 </td>
+			<td><input name="förbrukning" type="number" value="1873" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="361" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_01">
+			<td>Januari 2026  </td>
+			<td><input name="förbrukning" type="number" value="2613" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="568" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_02">
+			<td>Februari 2026 </td>
+			<td><input name="förbrukning" type="number" value="2532" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="549" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_03">
+			<td>Mars 2026     </td>
+			<td><input name="förbrukning" type="number" value="1768" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="363" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_04">
+			<td>April 2026    </td>
+			<td><input name="förbrukning" type="number" value="1500" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="294" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_05">
+			<td>Maj 2026      </td>
+			<td><input name="förbrukning" type="number" value="1033" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="221" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_06">
+			<td>Juni 2026     </td>
+			<td><input name="förbrukning" type="number" value="1491" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="322" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_07">
+			<td>Juli 2026     </td>
+			<td><input name="förbrukning" type="number" value="1378" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="287" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_08">
+			<td>Augusti 2026  </td>
+			<td><input name="förbrukning" type="number" value="1259" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="255" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_09">
+			<td>September 2026</td>
+			<td><input name="förbrukning" type="number" value="1529" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="340" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_10">
+			<td>Oktober 2026  </td>
+			<td><input name="förbrukning" type="number" value="1729" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="418" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+		<tr id="2026_11">
+			<td>November 2026 </td>
+			<td><input name="förbrukning" type="number" value="1840" min="0" step="1" /></td>
+			<td><input name="överföring" type="number" value="533" min="0" step="1" /></td>
+			<td name="månadens_medelspotpris">?</td>
+			<td name="viktat_medelspotpris">?</td>
+			<td name="originalfaktura">?</td>
+			<td name="gammal_faktura">?</td>
+			<td name="ny_faktura">?</td>
+			<td name="förändring">?</td>
+		</tr>
+	</tbody>
+	<tfoot>
+		<tr id="arstotal">
+			<th>Totalt över året</th>
+			<th><span name="förbrukning">123456</span> kWh</th>
+			<th><span name="överföring">123456</span> kr</th>
+			<td name="månadens_medelspotpris"></td>
+			<th name="viktat_medelspotpris"></th>
+			<th name="originalfaktura">?</th>
+			<th name="gammal_faktura">?</th>
+			<th name="ny_faktura">?</th>
+			<th name="förändring">?</th>
+		</tr>
+	</tfoot>
+</table>
+
+
+<script type="text/javascript">
+/* Priser fram till 2025-06-01, från https://web.archive.org/web/20250517183343/https://www.kraftringen.se/privat/elnat/elnatsavgifter/komplett-elnatsprislista/
+	Lägenhet 	300
+	16 A 	590
+	20 A 	935
+	25 A 	1165
+	35 A 	1530
+	50 A 	2135
+	63 A 	2665
+	80 A 	3565
+	100 A 	4505
+	125 A 	5930
+	160 A 	7665
+	200 A 	9550
+*/
+
+/* Priser från 2025-06-01 till 2026-07-01, från https://web.archive.org/web/20260814213944/https://www.kraftringen.se/privat/elnat/elnatsavgifter/komplett-elnatsprislista/
+	Lägenhet 	345
+	16 A 	685
+	20 A 	1080
+	25 A 	1345
+	35 A 	1765
+	50 A 	2470
+	63 A 	3075
+	80 A 	4115
+	100 A 	5205
+	125 A 	6850
+	160 A 	8850
+	200 A 	11030
+*/
+
+/* Nya priser, samt priser sedan 2026-07-01, från https://web.archive.org/web/20261214161727/https://www.kraftringen.se/privat/elnat/elnatsavgifter/komplett-elnatsprislista/
+            2027       2026 (från juli)
+Lägenhet  300 kr     315 kr
+16A       590 kr     620 kr
+20A       900 kr     945 kr
+25A     1 160 kr   1 220 kr
+35A     1 545 kr   1 625 kr
+50A     2 120 kr   2 235 kr
+63A     2 645 kr   2 780 kr
+80A     3 540 kr   3 725 kr
+100A    4 475 kr   4 710 kr
+125A    5 915 kr   6 225 kr
+160A    7 600 kr   8 000 kr
+200A    9 480 kr   9 975 kr
+*/
+
+const sedan_juni2025 = new Object();
+sedan_juni2025.fast_avgift = new Map();
+sedan_juni2025.fast_avgift.set("Lägenhet", 345);
+sedan_juni2025.fast_avgift.set("16A", 685);
+sedan_juni2025.fast_avgift.set("20A", 1080);
+sedan_juni2025.fast_avgift.set("25A", 1345);
+sedan_juni2025.fast_avgift.set("Räkna utan månadsavgift", 0);
+sedan_juni2025.överföring_öre = 20; // fast överföringsavgift, öre / kWh
+sedan_juni2025.överföring_procent = 5; // rörlig överföringsavgift, procent av spotpriset
+
+const sedan_juli2026 = new Object();
+sedan_juli2026.fast_avgift = new Map();
+sedan_juli2026.fast_avgift.set("Lägenhet", 315);
+sedan_juli2026.fast_avgift.set("16A", 620);
+sedan_juli2026.fast_avgift.set("20A", 945);
+sedan_juli2026.fast_avgift.set("25A", 1220);
+sedan_juli2026.fast_avgift.set("Räkna utan månadsavgift", 0);
+sedan_juli2026.överföring_öre = 20; // fast överföringsavgift, öre / kWh
+sedan_juli2026.överföring_procent = 5; // rörlig överföringsavgift, procent av spotpriset
+
+const sedan_jan2027 = new Object();
+sedan_jan2027.fast_avgift = new Map();
+sedan_jan2027.fast_avgift.set("Lägenhet", 300);
+sedan_jan2027.fast_avgift.set("16A", 590);
+sedan_jan2027.fast_avgift.set("20A", 900);
+sedan_jan2027.fast_avgift.set("25A", 1160);
+sedan_jan2027.fast_avgift.set("Räkna utan månadsavgift", 0);
+sedan_jan2027.överföring_öre = 13.5; // fast överföringsavgift, öre / kWh
+sedan_jan2027.överföring_procent = 11.8; // rörlig överföringsavgift, procent av spotpriset
+
+
+const månadsmedelpris = new Map();
+// SE4 från https://www.energimarknadsbyran.se/el/dina-elavtal-och-kostnader/elhandelsavtalet/elpriser-statistik/manadspriser-pa-elborsen/
+månadsmedelpris.set("2025_12",  64.9);
+månadsmedelpris.set("2026_01", 113.0);
+månadsmedelpris.set("2026_02", 113.3);
+månadsmedelpris.set("2026_03",  84.6);
+månadsmedelpris.set("2026_04",  66.5);
+månadsmedelpris.set("2026_05",  94.6);
+månadsmedelpris.set("2026_06", 103.7);
+månadsmedelpris.set("2026_07",  86.4);
+månadsmedelpris.set("2026_08",  80.5);
+månadsmedelpris.set("2026_09", 120.2);
+månadsmedelpris.set("2026_10", 156.7);
+månadsmedelpris.set("2026_11", 264.0);
+
+
+function räkna_ut_månad(modell, säkring, förbrukning_kwh, viktat_medelspotpris_öre, energiskatt_öre_exmoms) {
+	const månadsavgift = modell.fast_avgift.get(säkring);
+	const fast_överföring = förbrukning_kwh * modell.överföring_öre / 100;
+	const rorlig_överföring = förbrukning_kwh * viktat_medelspotpris_öre / 100 * modell.överföring_procent / 100;
+	const energiskatt = 1.25 * energiskatt_öre_exmoms / 100 * förbrukning_kwh;
+	const total = månadsavgift + fast_överföring + rorlig_överföring + energiskatt;
+	// alla värden ut är inkl moms
+	const out = [total, månadsavgift, fast_överföring, rorlig_överföring, energiskatt];
+	return out;
+}
+
+function visa_förändring(elem, förändring, suffix) {
+	förändring = Math.round(förändring);
+	if (förändring <= 0) {
+		elem.textContent = förändring + suffix;
+		const t = 255 - Math.min(-förändring/500, 1) * 255;
+		elem.style = "background-color:rgb("+t+",255,"+t+")";
+	} else {
+		elem.textContent = "+" + förändring + suffix;
+		const t = 255 - Math.min( förändring/500, 1) * 255;
+		elem.style = "background-color:rgb(255,"+t+","+t+")";
+	}
+}
+
+function rubrik(rad, text) {
+	const th = document.createElement("th");
+	th.textContent = text;
+	rad.appendChild(th);
+}
+
+function skapa_förändringstabell(säkring) {
+	const tbl = document.getElementById("förändring");
+	tbl.innerHTML = "";
+	tbl.createCaption().textContent = "Förändring för " + säkring + ", kr per månad";
+	const spotpriser = [0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500];
+	const rubriker = tbl.insertRow();
+	rubrik(rubriker, "viktat medelspotpris →");
+	for (pris of spotpriser) {
+		rubrik(rubriker, pris);
+	}
+	for (förbrukning_kwh of [0, 200, 500, 1000, 1500, 2000, 2500, 3000]) {
+		const row = tbl.insertRow();
+		rubrik(row, förbrukning_kwh + " kWh");
+		for (pris_öre of spotpriser) {
+			const cell = row.insertCell();
+
+			const gammal_total = räkna_ut_månad(sedan_juli2026, säkring, förbrukning_kwh, pris_öre, 0)[0];
+			const     ny_total = räkna_ut_månad(sedan_jan2027,  säkring, förbrukning_kwh, pris_öre, 0)[0];
+			// TODO: visa de olika delarna vid hover?
+			visa_förändring(cell, ny_total - gammal_total, "");
+		}
+	}
+}
+
+function uppdatera_historisk_tabell(säkring) {
+	let total_förbrukning = 0;
+	let total_överföring_exmoms = 0;
+	let total_original = 0;
+	let total_gamla = 0;
+	let total_nya = 0;
+	let totalt_spotpris_öre = 0;
+
+	function uppdatera_rad(månad, originalmodell, energiskatt_öre_exmoms) {
+		const rad = document.getElementById(månad);
+		const förbrukning = parseFloat(rad.querySelector("[name='förbrukning']").value);
+		const överföring_exmoms = parseFloat(rad.querySelector("[name='överföring']").value)
+
+		const överföring_kr = 1.25 * överföring_exmoms;
+		const rorlig_överföring_öre = 100 * överföring_kr - förbrukning * originalmodell.överföring_öre;
+
+		const viktat_medelspotpris_öre = rorlig_överföring_öre / (originalmodell.överföring_procent / 100) / förbrukning;
+		rad.querySelector("[name='månadens_medelspotpris']").textContent = Math.round(månadsmedelpris.get(månad)) + " öre/kWh";
+		rad.querySelector("[name='viktat_medelspotpris']").textContent = Math.round(viktat_medelspotpris_öre) + " öre/kWh";
+
+		const originaltotal = räkna_ut_månad(originalmodell, säkring, förbrukning, viktat_medelspotpris_öre, energiskatt_öre_exmoms)[0];
+		const gammal_total  = räkna_ut_månad(sedan_juli2026, säkring, förbrukning, viktat_medelspotpris_öre, energiskatt_öre_exmoms)[0];
+		const     ny_total  = räkna_ut_månad(sedan_jan2027,  säkring, förbrukning, viktat_medelspotpris_öre, energiskatt_öre_exmoms)[0];
+
+		rad.querySelector("[name='originalfaktura']").textContent = Math.round(originaltotal) + " kr";
+		rad.querySelector("[name= 'gammal_faktura']").textContent = Math.round( gammal_total) + " kr";
+		rad.querySelector("[name=     'ny_faktura']").textContent = Math.round(     ny_total) + " kr";
+		visa_förändring(rad.querySelector("[name='förändring']"), ny_total - gammal_total, " kr");
+
+		total_förbrukning += förbrukning;
+		total_överföring_exmoms += överföring_exmoms;
+		totalt_spotpris_öre += viktat_medelspotpris_öre * förbrukning;
+		total_original += originaltotal;
+		total_gamla += gammal_total;
+		total_nya += ny_total;
+	}
+
+	uppdatera_rad("2025_12", sedan_juni2025, 43.9);
+	uppdatera_rad("2026_01", sedan_juni2025, 36.0); // energiskatten sänktes 1 jan 2026
+	uppdatera_rad("2026_02", sedan_juni2025, 36.0);
+	uppdatera_rad("2026_03", sedan_juni2025, 36.0);
+	uppdatera_rad("2026_04", sedan_juni2025, 36.0);
+	uppdatera_rad("2026_05", sedan_juni2025, 36.0);
+	uppdatera_rad("2026_06", sedan_juni2025, 36.0);
+	uppdatera_rad("2026_07", sedan_juli2026, 36.0);
+	uppdatera_rad("2026_08", sedan_juli2026, 36.0);
+	uppdatera_rad("2026_09", sedan_juli2026, 36.0);
+	uppdatera_rad("2026_10", sedan_juli2026, 36.0);
+	uppdatera_rad("2026_11", sedan_juli2026, 36.0);
+
+	const total = document.getElementById("arstotal");
+	total.querySelector("[name='förbrukning']").textContent = total_förbrukning;
+	total.querySelector("[name='överföring']").textContent = total_överföring_exmoms;
+	total.querySelector("[name='viktat_medelspotpris']").textContent = Math.round(totalt_spotpris_öre / total_förbrukning) + " öre/kWh";
+	total.querySelector("[name='originalfaktura']").textContent = Math.round(total_original) + " kr";
+	total.querySelector("[name= 'gammal_faktura']").textContent = Math.round(total_gamla) + " kr";
+	total.querySelector("[name=     'ny_faktura']").textContent = Math.round(total_nya) + " kr";
+	visa_förändring(total.querySelector("[name='förändring']"), total_nya - total_gamla, " kr");
+}
+
+function uppdatera_allt() {
+	const säkring = document.getElementsByName("huvudsäkring")[0].value;
+	skapa_förändringstabell(säkring);
+	uppdatera_historisk_tabell(säkring);
+}
+
+function lyssna_pa_inputs(name) {
+	for (elem of document.getElementsByName(name)) {
+		elem.addEventListener("input", uppdatera_allt);
+	}
+}
+
+lyssna_pa_inputs("huvudsäkring");
+lyssna_pa_inputs("förbrukning");
+lyssna_pa_inputs("överföring");
+
+uppdatera_allt();
+</script>
+</body>
+</html>
