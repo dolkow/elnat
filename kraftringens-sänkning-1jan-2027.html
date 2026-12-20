@@ -57,7 +57,7 @@ Eftersom de var "platta" förändringar av månadsavgiften (som nästan men inte
 Detta används för beräkningarna nedan.
 </p>
 
-<h3>Vem vinner och förlorar?</h3>
+<h3><a name="vem_vinner">Vem vinner och förlorar?</a></h3>
 <p>Eftersom förändringen har en fast del och en rörlig del så beror den faktiska förändringen på din förbrukning, och vad spotpriset var när du använde elen.
 Om elpriset är högt kan den rörliga överföringsavgiften äta upp sänkningarna, och göra "sänkningen" till en höjning. </p>
 
@@ -242,6 +242,15 @@ Om elpriset är högt kan den rörliga överföringsavgiften äta upp sänkninga
 
 <p>De förifyllda värdena är från mitt eget hus med 20A huvudsäkring, där jag laddat elbil med tidsbaserat schema (inte prisstyrt). För de med mitt förbrukningsmönster blir den här "sänkningen" alltså en höjning på 205 kr per år. Om jag börjar med spotprisstyrning av billaddningen kanske jag kan dra nytta av den här sänkningen ändå.</p>
 
+<h2>Marginalkostnad för överföring</h2>
+<p>Den här tabellen visar vad varje extra kWh kostar dig på elnätsfakturan. Alla priser utom spotpriset är inklusive moms. För att hålla jämförelsen rättvis (och för att det just nu debatteras om huruvida den ska indexeras upp) så lämnar vi energiskatten oförändrad.</p>
+
+<table id="marginalkostnad">
+</table>
+
+<p>Kom ihåg att denna tabell inte räknar med sänkningen av den fasta avgiften, som ju <a href="#vem_vinner">kompenserar för den höjda marginalkostnaden</a>.</p>
+
+<p>Detta tillkommer alltså <i>utöver</i> priset för själva energin. För energin kanske du har avtal med en annan leverantör än ditt elnätsbolag, och det kan vara fastpris, månadspris, timpris, eller kvartspris; det spelar ingen roll för överföringsavgiften.</p>
 
 <script type="text/javascript">
 /* Priser fram till 2025-06-01, från https://web.archive.org/web/20250517183343/https://www.kraftringen.se/privat/elnat/elnatsavgifter/komplett-elnatsprislista/
@@ -337,14 +346,20 @@ månadsmedelpris.set("2026_10", 156.7);
 månadsmedelpris.set("2026_11", 264.0);
 
 
-function räkna_ut_månad(modell, säkring, förbrukning_kwh, viktat_medelspotpris_öre, energiskatt_öre_exmoms) {
-	const månadsavgift = modell.fast_avgift.get(säkring);
+function räkna_ut_rörlig(modell, förbrukning_kwh, viktat_medelspotpris_öre, energiskatt_öre_exmoms) {
 	const fast_överföring = förbrukning_kwh * modell.överföring_öre / 100;
 	const rorlig_överföring = förbrukning_kwh * viktat_medelspotpris_öre / 100 * modell.överföring_procent / 100;
 	const energiskatt = 1.25 * energiskatt_öre_exmoms / 100 * förbrukning_kwh;
-	const total = månadsavgift + fast_överföring + rorlig_överföring + energiskatt;
+	const total = fast_överföring + rorlig_överföring + energiskatt;
+	return [total, fast_överföring, rorlig_överföring, energiskatt];
+}
+
+function räkna_ut_månad(modell, säkring, förbrukning_kwh, viktat_medelspotpris_öre, energiskatt_öre_exmoms) {
+	const månadsavgift = modell.fast_avgift.get(säkring);
 	// alla värden ut är inkl moms
-	const out = [total, månadsavgift, fast_överföring, rorlig_överföring, energiskatt];
+	const out = räkna_ut_rörlig(modell, förbrukning_kwh, viktat_medelspotpris_öre, energiskatt_öre_exmoms);
+	out[0] += månadsavgift;
+	out.splice(1, 0, månadsavgift);
 	return out;
 }
 
@@ -365,6 +380,7 @@ function rubrik(rad, text) {
 	const th = document.createElement("th");
 	th.textContent = text;
 	rad.appendChild(th);
+	return th;
 }
 
 function skapa_förändringstabell(säkring) {
@@ -451,10 +467,51 @@ function uppdatera_historisk_tabell(säkring) {
 	visa_förändring(total.querySelector("[name='förändring']"), total_nya - total_gamla, " kr");
 }
 
+function uppdatera_marginalkostnad() {
+	const tbl = document.getElementById("marginalkostnad");
+	tbl.innerHTML = "";
+
+	const överst = tbl.insertRow();
+	rubrik(överst, "");
+	rubrik(överst, "");
+	rubrik(överst, "Före 1 januari 2027").colSpan = 3;
+	rubrik(överst, "Efter 1 januari 2027").colSpan = 3;
+
+	const rubriker = tbl.insertRow();
+	rubrik(rubriker, "spotpris");
+	rubrik(rubriker, "energiskatt");
+	rubrik(rubriker, "fast överföring");
+	rubrik(rubriker, "rörlig överföring");
+	rubrik(rubriker, "marginalkostnad");
+	rubrik(rubriker, "fast överföring");
+	rubrik(rubriker, "rörlig överföring");
+	rubrik(rubriker, "marginalkostnad");
+	rubrik(rubriker, "förändring");
+	for (const spotpris_öre of [10, 30, 50, 70, 100, 125, 150, 175, 200, 250, 300, 350, 400, 500, 600, 700, 800]) {
+		const rad = tbl.insertRow();
+		rad.insertCell().textContent = spotpris_öre + " öre/kWh";
+		[gammal_total, gammal_fast, gammal_rörlig, gammal_energiskatt] = räkna_ut_rörlig(sedan_juli2026, 1, spotpris_öre, 36.0);
+		[    ny_total,     ny_fast,     ny_rörlig,     ny_energiskatt] = räkna_ut_rörlig(sedan_jan2027,  1, spotpris_öre, 36.0);
+		console.assert(ny_energiskatt == gammal_energiskatt);
+		rad.insertCell().textContent = (100 * gammal_energiskatt).toFixed(0) + " öre";
+
+		rad.insertCell().textContent = (100 * gammal_fast).toFixed(1) + " öre";
+		rad.insertCell().textContent = (100 * gammal_rörlig).toFixed(2) + " öre";
+		rad.insertCell().textContent = (100 * gammal_total).toFixed(2) + " öre";
+
+		rad.insertCell().textContent = (100 * ny_fast).toFixed(1) + " öre";
+		rad.insertCell().textContent = (100 * ny_rörlig).toFixed(2) + " öre";
+		rad.insertCell().textContent = (100 * ny_total).toFixed(2) + " öre";
+
+		visa_förändring(rad.insertCell(), (100 * (ny_total - gammal_total)), " öre");
+	}
+}
+
 function uppdatera_allt() {
 	const säkring = document.getElementsByName("huvudsäkring")[0].value;
 	skapa_förändringstabell(säkring);
 	uppdatera_historisk_tabell(säkring);
+	uppdatera_marginalkostnad();
 }
 
 function lyssna_pa_inputs(name) {
